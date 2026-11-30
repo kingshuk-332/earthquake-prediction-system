@@ -43,8 +43,9 @@ from preprocess import run_preprocessing, spherical_hypocentral_km
 from preprocess_dl_temporal import run_temporal_preprocessing
 from seismic_fusion.config import FusionModelConfig, PipelineConfig, ValidationConfig, resolve_repo_root
 from seismic_fusion.explainability import (
-    compute_integrated_gradients_heldout,
+    compute_shap_attributions_heldout,
     compute_stratified_gate_attributions,
+    export_xai_report_and_figures,
 )
 from seismic_fusion.model import DeepSeismicEnsemble, SeismicMultiModalFusion
 from seismic_fusion.preprocessing import (
@@ -271,16 +272,32 @@ class TestPipelineVerification(unittest.TestCase):
         ablation = evaluate_modality_ablation(ens, va_t, self.fusion_ds.adj_norm, p_null_mat[:, 2], primary_col=2)
         self.assertIn("full_multimodal", ablation)
 
-        # Task 4: Verify native XAI attributions on held-out va_t
+        # Task 4: Verify official SHAP (`shap.GradientExplainer` + `shap.plots`) attributions on held-out va_t
         gates_xai = compute_stratified_gate_attributions(ens, va_t, self.fusion_ds.adj_norm, primary_col=2)
         self.assertIn("all_heldout", gates_xai)
-        ig_xai = compute_integrated_gradients_heldout(
-            ens, va_t, self.fusion_ds.adj_norm, target_col=2, n_steps=16, max_eval_records=32
+        shap_xai = compute_shap_attributions_heldout(
+            ens, va_t, self.fusion_ds.adj_norm, target_col=2, nsamples=32, n_background=16, max_eval_records=16
         )
-        self.assertLess(ig_xai["mean_completeness_mae_logit"], 0.05)
-        self.assertEqual(len(ig_xai["branch_a_channel_importance"]), 6)
-        self.assertEqual(len(ig_xai["branch_b_station_feature_importance"]), 9)
-        self.assertEqual(len(ig_xai["branch_c_physics_feature_importance"]), 12)
+        self.assertEqual(shap_xai["explainer"], "shap.GradientExplainer")
+        self.assertLess(shap_xai["mean_completeness_mae_logit"], 0.35)
+        self.assertEqual(len(shap_xai["branch_a_channel_importance"]), 6)
+        self.assertEqual(len(shap_xai["branch_b_station_feature_importance"]), 9)
+        self.assertEqual(len(shap_xai["branch_c_physics_feature_importance"]), 12)
+        self.assertIn("magnitude_shap", shap_xai)
+        with tempfile.TemporaryDirectory() as xai_tmp:
+            xai_rep = export_xai_report_and_figures(
+                ens,
+                va_t,
+                self.fusion_ds.adj_norm,
+                output_dir=Path(xai_tmp),
+                figures_dir=Path(xai_tmp) / "figs",
+                target_col=2,
+                nsamples=32,
+                max_eval_records=12,
+            )
+            self.assertEqual(len(xai_rep["figures_exported"]), 7)
+            for fn in xai_rep["figures_exported"]:
+                self.assertTrue((Path(xai_tmp) / "figs" / fn).is_file())
 
     def test_06_strict_causal_feature_target_boundary(self) -> None:
         """

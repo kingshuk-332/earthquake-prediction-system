@@ -13,7 +13,7 @@ from pathlib import Path
 import sys, os, json, ast, hashlib, time
 ROOT=next(p for p in [Path.cwd().resolve(), *Path.cwd().resolve().parents] if (p/'dataset_2.csv').is_file())
 OUT=ROOT/'explainability/final_attention_shap_v1'
-sys.path.insert(0,str(OUT/'runtime'))
+if (OUT/'runtime').is_dir(): sys.path.insert(0,str(OUT/'runtime'))
 os.environ['NUMBA_CACHE_DIR']=str(OUT/'runtime_cache')
 import numpy as np, torch, h5py, shap
 from torch import nn
@@ -150,18 +150,21 @@ tw=np.arange(400)/100-1;tt=np.arange(40)/10-.95
 for task,indices in samples.items():
  a=results[task];wave,tab=a['values'];units='logit' if task=='detection' else 'magnitude units'
  fig,ax=plt.subplots(figsize=(10,4));ax.plot(tw,np.abs(wave).mean(0));ax.set(xlabel='Time relative to oracle reference (s)',ylabel=f'Mean |SHAP| ({units})',title=f'{task}: CNN waveform input');save(fig,f'{task}_waveform_shap.png')
- fig,ax=plt.subplots(figsize=(10,4));ax.barh(features,np.abs(tab).mean((0,1)));ax.set(xlabel=f'Mean |SHAP| per feature-time input ({units})',title=f'{task}: seven BiLSTM input features');save(fig,f'{task}_feature_importance.png')
+ grouped_expl=shap.Explanation(values=np.c_[wave.sum(1),tab.sum(1)],base_values=np.full(len(indices),a['base']),data=np.c_[va['x'][indices].numpy().mean(1),va['v'][indices].numpy().mean(1)],feature_names=['waveform (sum)']+features)
+ fig,ax=plt.subplots(figsize=(10,4.5));shap.plots.bar(grouped_expl[:,1:],max_display=7,ax=ax,show=False);ax.set_title(f'{task}: seven BiLSTM input features (SHAP bar)');save(fig,f'{task}_feature_importance.png')
+ plt.figure(figsize=(10,4.8));shap.plots.beeswarm(grouped_expl,max_display=8,show=False,plot_size=None);plt.title(f'{task}: grouped SHAP beeswarm ({units})');save(plt.gcf(),f'{task}_beeswarm_shap.png')
  temporal=np.abs(tab).sum(2).mean(0)
  fig,ax=plt.subplots(figsize=(10,4));ax.plot(tt,temporal);ax.set(xlabel='Completed-bin center (s)',ylabel=f'Mean sum of |SHAP| across features ({units})',title=f'{task}: 40-bin tabular importance');save(fig,f'{task}_temporal_importance.png')
  fig,ax=plt.subplots(figsize=(11,4));im=ax.imshow(np.abs(tab).mean(0).T,aspect='auto',extent=[-1,3,6.5,-.5]);ax.set(yticks=range(7),yticklabels=features,xlabel='Time relative to reference (s)',title=f'{task}: mean absolute SHAP');fig.colorbar(im,ax=ax,label=units);save(fig,f'{task}_feature_time_heatmap.png')
  local=int(np.flatnonzero(va['y'][indices]==1)[0]) if task=='detection' else int(np.flatnonzero(va['m'][indices]>=5)[0]);idx=indices[local]
+ plt.figure(figsize=(10,5.2));shap.plots.waterfall(grouped_expl[local],max_display=8,show=False);plt.title(f'{task}: {va["ids"][idx]} | true Mw {va["m"][idx]:.2f} | residual {a["residual"][local]:+.4f}');save(plt.gcf(),f'{task}_waterfall_shap.png')
  fig,axs=plt.subplots(3,1,figsize=(11,9));axs[0].plot(tw,va['x'][idx]);axs[0].set(ylabel='Normalized waveform',title=f'{task}: {va["ids"][idx]} | true magnitude {va["m"][idx]:.2f}')
  axs[1].plot(tw,wave[local]);axs[1].axhline(0,color='grey');axs[1].set(ylabel=f'Signed waveform SHAP ({units})',xlabel='Time (s)')
  contributions=np.r_[wave[local].sum(),tab[local].sum(0)];axs[2].barh(['waveform (sum)']+features,contributions);axs[2].set(xlabel=f'Signed grouped SHAP ({units})',title=f'Expected {a["base"]:.4f} + SHAP {contributions.sum():.4f} + residual {a["residual"][local]:.4f} = output {a["pred"][local]:.4f}')
  save(fig,f'{task}_local_explanation.png')
  fig,axs=plt.subplots(2,1,figsize=(10,6),sharex=True);axs[0].plot(tt,weights[indices].numpy().mean(0),color='purple');axs[0].set(ylabel='Mean Attention weight',title=f'{task}: learned Attention (not SHAP)')
  axs[1].plot(tt,temporal,color='teal');axs[1].set(xlabel='Bin center relative to reference (s)',ylabel=f'Mean sum |SHAP| ({units})',title='Input attribution through the entire fused model');save(fig,f'{task}_attention_vs_shap.png')
-print('Saved 12 separate 300-DPI plots, including both local explanations.')
+print('Saved separate 300-DPI SHAP plots including official beeswarm, bar, and waterfall charts.')
 ''')
 cell('''
 assert all(torch.equal(initial[k],v) for k,v in full.state_dict().items())

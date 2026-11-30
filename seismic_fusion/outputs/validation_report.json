@@ -1112,7 +1112,9 @@
   "xai_summary": {
     "evaluated_split": "held_out_final_walk_forward_test_fold",
     "explained_target": "Mw>=5.0",
-    "mean_completeness_mae_logit": 0.0001,
+    "xai_engine": "shap 0.54.1 (https://github.com/shap/shap)",
+    "expected_base_logit": 0.575648,
+    "mean_completeness_mae_logit": 0.016217,
     "stratified_modality_gate_weights": {
       "all_heldout": {
         "count": 3662,
@@ -1188,19 +1190,28 @@
       }
     },
     "top_branch_a": {
-      "past_mw_homogenized": 0.085098,
-      "past_log1p_interevent_hours": 0.080163,
-      "past_snr_db": 0.078765
+      "past_snr_db": 0.079824,
+      "past_log1p_interevent_hours": 0.07656,
+      "past_mw_homogenized": 0.076166
     },
     "top_branch_b": {
-      "station_log1p_days_since_last_eq": 0.061224,
-      "station_elev_km": 0.045185,
-      "station_mean_snr_90d_scaled": 0.022838
+      "station_log1p_days_since_last_eq": 0.04123,
+      "station_log1p_count_90d": 0.025594,
+      "station_mean_snr_90d_scaled": 0.022251
     },
     "top_branch_c": {
-      "sub_mc_fraction_30d": 0.038695,
-      "origin_above_mc_flag": 0.018313,
-      "log1p_benioff_30d": 0.018064
-    }
+      "sub_mc_fraction_30d": 0.040755,
+      "log1p_benioff_30d": 0.020191,
+      "origin_above_mc_flag": 0.014654
+    },
+    "figures_exported": [
+      "shap_beeswarm_detection.png",
+      "shap_beeswarm_magnitude.png",
+      "shap_bar_global_importance.png",
+      "shap_waterfall_local_strong_eq.png",
+      "shap_dependence_scatter.png",
+      "shap_branch_a_temporal_and_attention.png",
+      "xai_feature_and_gate_attributions.png"
+    ]
   }
 }

@@ -105,15 +105,20 @@ def main() -> int:
         "xai_summary": {
             "evaluated_split": xai_report["evaluated_split"],
             "explained_target": xai_report["explained_target"],
-            "mean_completeness_mae_logit": xai_report["integrated_gradients"]["mean_completeness_mae_logit"],
+            "xai_engine": xai_report["xai_engine"],
+            "expected_base_logit": xai_report["shap_attributions"]["expected_base_logit"],
+            "mean_completeness_mae_logit": xai_report["shap_attributions"]["mean_completeness_mae_logit"],
             "stratified_modality_gate_weights": xai_report["stratified_modality_gate_weights"],
-            "top_branch_a": dict(list(xai_report["integrated_gradients"]["branch_a_channel_importance"].items())[:3]),
+            "top_branch_a": dict(
+                list(xai_report["shap_attributions"]["branch_a_channel_importance"].items())[:3]
+            ),
             "top_branch_b": dict(
-                list(xai_report["integrated_gradients"]["branch_b_station_feature_importance"].items())[:3]
+                list(xai_report["shap_attributions"]["branch_b_station_feature_importance"].items())[:3]
             ),
             "top_branch_c": dict(
-                list(xai_report["integrated_gradients"]["branch_c_physics_feature_importance"].items())[:3]
+                list(xai_report["shap_attributions"]["branch_c_physics_feature_importance"].items())[:3]
             ),
+            "figures_exported": xai_report["figures_exported"],
         },
     }
 

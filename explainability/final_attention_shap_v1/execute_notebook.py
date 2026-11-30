@@ -2,9 +2,11 @@ from pathlib import Path
 import os,sys
 OUT=Path(__file__).resolve().parent
 ROOT=OUT.parent.parent
-runtime=ROOT/'cnn/cnn wave/.notebook-runtime'
-sys.path.insert(0,str(runtime))
-os.environ['PYTHONPATH']=os.pathsep.join([str(OUT/'runtime'),str(runtime)])
+extra_paths=[str(p) for p in (OUT/'runtime', ROOT/'cnn/cnn wave/.notebook-runtime') if p.is_dir()]
+for ep in extra_paths:
+ if ep not in sys.path: sys.path.insert(0,ep)
+if extra_paths:
+ os.environ['PYTHONPATH']=os.pathsep.join(extra_paths + ([os.environ['PYTHONPATH']] if os.environ.get('PYTHONPATH') else []))
 os.environ['IPYTHONDIR']=str(OUT/'ipython')
 os.environ['JUPYTER_RUNTIME_DIR']=str(OUT/'jupyter_runtime')
 os.environ['MPLCONFIGDIR']=str(OUT/'matplotlib_config')

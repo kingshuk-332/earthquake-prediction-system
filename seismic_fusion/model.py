@@ -102,8 +102,12 @@ class SeismicMultiModalFusion(nn.Module):
 
         h_v = F.silu(self.gnn_norm1(torch.matmul(adj_norm, self.gnn_proj1(node_feats))))
         h_v = h_v + F.silu(self.gnn_norm2(torch.matmul(adj_norm, self.gnn_proj2(h_v))))
-        batch_arange = torch.arange(wf.size(0), device=wf.device)
-        h_gnn = self.norm_b(0.5 * h_v[batch_arange, station_idx] + 0.5 * h_v.mean(dim=1))
+        if station_idx.dtype.is_floating_point and station_idx.dim() == 2:
+            focal_h = torch.sum(station_idx.unsqueeze(-1) * h_v, dim=1)
+        else:
+            batch_arange = torch.arange(wf.size(0), device=wf.device)
+            focal_h = h_v[batch_arange, station_idx]
+        h_gnn = self.norm_b(0.5 * focal_h + 0.5 * h_v.mean(dim=1))
 
         h_phys = self.norm_c(self.phys_enc(phys_feats))
 
@@ -129,6 +133,7 @@ class SeismicMultiModalFusion(nn.Module):
             "mu_mag": mu_mag,
             "log_var_mag": log_var_mag,
             "gate_weights": w,
+            "temporal_attention": alpha,
         }
 
 
@@ -212,6 +217,7 @@ class DeepSeismicEnsemble:
         self.temperatures: list[list[float]] = []
         self.mag_center: float = 0.0
         self.mag_scale: float = 1.0
+        self.train_background_: dict[str, np.ndarray] | None = None
 
     def fit(
         self,
@@ -225,6 +231,13 @@ class DeepSeismicEnsemble:
         self.temperatures.clear()
         self.mag_center = float(mag_center)
         self.mag_scale = float(max(mag_scale, 1e-6))
+
+        n_tr = len(train_tensors["kinematic_seq"])
+        bg_sel = np.linspace(0, n_tr - 1, min(64, n_tr), dtype=np.int64) if n_tr > 0 else np.array([], dtype=np.int64)
+        self.train_background_ = {
+            k: train_tensors[k][bg_sel].copy()
+            for k in ("kinematic_seq", "node_feats", "station_idx", "phys_feats")
+        }
 
         adj_t = torch.from_numpy(adj_norm).to(self.device)
         # Strictly proper unweighted Bernoulli NLL preserves natural base-rate calibration across all 4 thresholds
