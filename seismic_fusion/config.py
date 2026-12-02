@@ -127,6 +127,7 @@ class FusionModelConfig:
     max_epochs: int = 24
     patience: int = 5
     tail_alpha: float = 0.75
+    branch_a_backbone: str = "seisbench_eqt_rescnn_bilstm"
 
 
 @dataclass(frozen=True)
@@ -199,6 +200,7 @@ class PipelineConfig:
             max_epochs=int(raw["model"]["max_epochs"]),
             patience=int(raw["model"]["patience"]),
             tail_alpha=float(raw["model"]["tail_alpha"]),
+            branch_a_backbone=str(raw["model"].get("branch_a_backbone", "seisbench_eqt_rescnn_bilstm")),
         )
         val_raw = raw["validation"]
         eval_ths = tuple(

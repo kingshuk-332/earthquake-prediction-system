@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Dict
 
 import numpy as np
+from seisbench.models.eqtransformer import BiLSTMStack, ResCNNStack
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -41,16 +42,20 @@ class SeismicMultiModalFusion(nn.Module):
         super().__init__()
         self.n_thresholds = n_thresholds
 
-        # Branch A: Dilated Conv1d + BiGRU + Temporal Attention
-        self.wf_conv = nn.Sequential(
-            nn.Conv1d(wf_channels, 32, kernel_size=3, stride=1, padding=1),
-            nn.SiLU(),
-            nn.Conv1d(32, 48, kernel_size=3, dilation=2, padding=2),
-            nn.SiLU(),
-            nn.Conv1d(48, hidden, kernel_size=3, dilation=4, padding=4),
+        # Branch A: Official SeisBench (`https://github.com/seisbench/seisbench`)
+        # EQTransformer ResCNNStack + BiLSTMStack + Temporal Attention
+        self.wf_stem = nn.Sequential(
+            nn.Conv1d(wf_channels, hidden, kernel_size=3, stride=1, padding=1),
             nn.SiLU(),
         )
-        self.wf_gru = nn.GRU(hidden, hidden // 2, batch_first=True, bidirectional=True)
+        self.wf_rescnn = ResCNNStack(kernel_sizes=[3, 3], filters=hidden, drop_rate=dropout)
+        self.wf_bilstm = BiLSTMStack(
+            blocks=1,
+            input_size=hidden,
+            drop_rate=dropout,
+            hidden_size=hidden,
+            original_compatible=False,
+        )
         self.wf_att = nn.Linear(hidden, 1, bias=False)
         self.norm_a = nn.LayerNorm(hidden)
 
@@ -95,8 +100,8 @@ class SeismicMultiModalFusion(nn.Module):
         mod_mask: torch.Tensor,     # (B, 3) binary mask in {0, 1}
     ) -> Dict[str, torch.Tensor]:
         x = torch.sign(wf) * torch.log1p(wf.abs())
-        seq = self.wf_conv(x).transpose(1, 2)
-        gru_out, _ = self.wf_gru(seq)
+        x = self.wf_rescnn(self.wf_stem(x))
+        gru_out = self.wf_bilstm(x).transpose(1, 2)  # (B, L, hidden)
         alpha = F.softmax(self.wf_att(gru_out).squeeze(-1), dim=-1)
         h_wf = self.norm_a(torch.sum(gru_out * alpha.unsqueeze(-1), dim=1))
 
@@ -293,6 +298,8 @@ class DeepSeismicEnsemble:
             for _ in range(self.cfg.max_epochs):
                 model.train()
                 for b_wf, b_nf, b_si, b_pf, b_mm, b_y, b_mn, b_mr, b_rm in loader:
+                    if b_wf.size(0) < 2:
+                        continue
                     b_wf = b_wf.to(self.device)
                     b_nf = b_nf.to(self.device)
                     b_si = b_si.to(self.device)

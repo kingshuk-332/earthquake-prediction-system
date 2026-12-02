@@ -28,7 +28,8 @@
     "batch_size": 128,
     "max_epochs": 24,
     "patience": 5,
-    "tail_alpha": 0.75
+    "tail_alpha": 0.75,
+    "branch_a_backbone": "seisbench_eqt_rescnn_bilstm"
   },
   "validation": {
     "modern_catalog_start_utc": "1990-01-01 00:00:00",

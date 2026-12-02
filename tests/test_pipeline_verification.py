@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import copy
 import importlib
+import importlib.util
 import sys
 import tempfile
 import unittest
@@ -479,6 +480,58 @@ class TestPipelineVerification(unittest.TestCase):
             pd.DataFrame([{"trace_name": "TR_VALID_01"}]).to_csv(bad_csv, index=False)
             with self.assertRaises(ValueError):
                 ingest_stead_hdf5(h5_path, bad_csv)
+
+    def test_08_seisbench_fusion_and_tsai_bilstm(self) -> None:
+        from tsai.models.RNNPlus import LSTMPlus
+        from tsai.models.RNN_FCNPlus import LSTM_FCNPlus
+
+        # 1. Verify official seisbench modules inside SeismicMultiModalFusion Branch A
+        model_sb = SeismicMultiModalFusion(wf_channels=6, gnn_dim=9, phys_dim=12, hidden=32, n_thresholds=4).eval()
+        self.assertIn("seisbench", type(model_sb.wf_rescnn).__module__)
+        self.assertIn("seisbench", type(model_sb.wf_bilstm).__module__)
+
+        for bsz, ch, seq_len in ((4, 6, 16), (2, 3, 400)):
+            m = model_sb if ch == 6 else SeismicMultiModalFusion(wf_channels=3, gnn_dim=9, phys_dim=12, hidden=32, n_thresholds=4).eval()
+            wf = torch.randn((bsz, ch, seq_len), dtype=torch.float32, requires_grad=True)
+            nf = torch.randn((bsz, 10, 9), dtype=torch.float32)
+            adj = torch.eye(10, dtype=torch.float32)
+            si = torch.zeros(bsz, dtype=torch.int64)
+            pf = torch.randn((bsz, 12), dtype=torch.float32)
+            mm = torch.ones((bsz, 3), dtype=torch.float32)
+            out = m(wf, nf, adj, si, pf, mm)
+            self.assertEqual(out["det_logits"].shape, (bsz, 4))
+            self.assertEqual(out["temporal_attention"].shape, (bsz, seq_len))
+            self.assertTrue(torch.isfinite(out["det_logits"]).all())
+            (out["det_logits"].sum() + out["mu_mag"].sum()).backward()
+            self.assertGreater(float(wf.grad.norm().item()), 0.0)
+
+        # 2. Verify official tsai bidirectional models and strict catalog causality
+        x_tsai = torch.randn((4, 10, 20), dtype=torch.float32)
+        m_lstm = LSTMPlus(c_in=10, c_out=1, seq_len=20, hidden_size=32, n_layers=2, bidirectional=True).eval()
+        m_fcn = LSTM_FCNPlus(c_in=10, c_out=1, seq_len=20, hidden_size=32, rnn_layers=2, bidirectional=True).eval()
+        self.assertEqual(m_lstm(x_tsai).shape, (4, 1))
+        self.assertEqual(m_fcn(x_tsai).shape, (4, 1))
+
+        tsai_mod_path = self.repo_root / "bilstm new updated" / "tsai_bilstm_pipeline.py"
+        spec = importlib.util.spec_from_file_location("tsai_bilstm_pipeline", tsai_mod_path)
+        assert spec is not None and spec.loader is not None
+        tsai_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tsai_mod)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_root = Path(tmpdir)
+            df_sub = pd.read_csv(self.repo_root / "dataset_2.csv").tail(200).reset_index(drop=True)
+            (tmp_root / "dataset_2.csv").write_text(df_sub.to_csv(index=False), encoding="utf-8")
+            ds_clean = tsai_mod.build_ml_seq20_dataset(tmp_root, seq_len=20)
+
+            df_mut = df_sub.copy()
+            df_mut.loc[len(df_mut) - 40 :, "Magnitude_Value"] = 8.8
+            df_mut.loc[len(df_mut) - 40 :, "Depth_km"] = 350.0
+            (tmp_root / "dataset_2.csv").write_text(df_mut.to_csv(index=False), encoding="utf-8")
+            ds_mut = tsai_mod.build_ml_seq20_dataset(tmp_root, seq_len=20)
+
+            safe_k = len(ds_clean["y"]) - 60
+            np.testing.assert_allclose(ds_clean["X_raw"][:safe_k], ds_mut["X_raw"][:safe_k], rtol=0.0, atol=0.0, equal_nan=True)
 
 
 if __name__ == "__main__":

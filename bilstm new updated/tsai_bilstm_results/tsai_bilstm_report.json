@@ -1,0 +1,477 @@
+{
+  "tsai_version": "1.0.1",
+  "torch_version": "2.14.0+cpu",
+  "source_csv_sha256": "5cfebe7268a87940ec9489d4f72b45381e2c940cc3f38d96d60b4575355d8bf3",
+  "catalog_summary": {
+    "raw_rows": 8089,
+    "retained_ml_events": 7125,
+    "total_seq20_samples": 7105,
+    "input_shape_per_sample": [
+      10,
+      20
+    ],
+    "features": [
+      "historical_magnitude",
+      "historical_depth_km",
+      "historical_latitude_deg",
+      "historical_longitude_deg",
+      "inter_event_days",
+      "event_rate_30d",
+      "mean_magnitude_20",
+      "std_magnitude_20",
+      "mean_depth_20_km",
+      "std_depth_20_km"
+    ]
+  },
+  "protocols": {
+    "full_chronological_70_15_15": {
+      "protocol": "full_chronological_70_15_15",
+      "split_sizes": {
+        "train": 4954,
+        "validation": 1045,
+        "test_holdout": 1066,
+        "unique_training_events_scaled": 4973,
+        "train_range_utc": [
+          "1924-08-13T23:57:42Z",
+          "2024-12-04T23:18:03Z"
+        ],
+        "val_range_utc": [
+          "2024-12-20T23:01:41Z",
+          "2026-02-03T01:07:08Z"
+        ],
+        "test_range_utc": [
+          "2026-02-05T21:41:30Z",
+          "2026-10-06T09:03:32Z"
+        ]
+      },
+      "selected_by_validation": "tsai_LSTMPlus_BiLSTM",
+      "models": {
+        "tsai_LSTMPlus_BiLSTM": {
+          "architecture": "tsai_LSTMPlus_BiLSTM",
+          "parameters": 138369,
+          "best_epoch": 1,
+          "epochs_run": 9,
+          "fit_seconds": 12.31,
+          "train_huber_curve": [
+            1.747237,
+            0.201134,
+            0.181745,
+            0.176266,
+            0.169183,
+            0.1699,
+            0.169873,
+            0.166267,
+            0.165988
+          ],
+          "val_huber_curve": [
+            0.20489,
+            0.206587,
+            0.234382,
+            0.217696,
+            0.241914,
+            0.207489,
+            0.234295,
+            0.220609,
+            0.261794
+          ],
+          "val_metrics": {
+            "n": 1045,
+            "mae": 0.517668,
+            "rmse": 0.679743,
+            "r2": -0.203145,
+            "pred_mean": 3.2497,
+            "pred_sd": 0.0681,
+            "actual_mean": 3.51,
+            "actual_sd": 0.6197,
+            "pred_actual_sd_ratio": 0.11,
+            "high_ml_ge_4.5_n": 71,
+            "high_ml_ge_4.5_mae": 1.657042,
+            "high_ml_ge_4.5_underprediction_rate": 1.0
+          },
+          "test_metrics": {
+            "n": 1066,
+            "mae": 0.53193,
+            "rmse": 0.65736,
+            "r2": -0.05024,
+            "pred_mean": 3.222,
+            "pred_sd": 0.046,
+            "actual_mean": 3.1018,
+            "actual_sd": 0.6414,
+            "pred_actual_sd_ratio": 0.0718,
+            "high_ml_ge_4.5_n": 38,
+            "high_ml_ge_4.5_mae": 1.571093,
+            "high_ml_ge_4.5_underprediction_rate": 1.0
+          }
+        },
+        "tsai_LSTM_FCNPlus_BiLSTM": {
+          "architecture": "tsai_LSTM_FCNPlus_BiLSTM",
+          "parameters": 436225,
+          "best_epoch": 2,
+          "epochs_run": 10,
+          "fit_seconds": 20.32,
+          "train_huber_curve": [
+            1.303778,
+            0.195471,
+            0.182705,
+            0.179532,
+            0.172395,
+            0.165191,
+            0.167583,
+            0.163333,
+            0.165328,
+            0.162542
+          ],
+          "val_huber_curve": [
+            0.560487,
+            0.302549,
+            0.562531,
+            0.43074,
+            0.43066,
+            0.349962,
+            0.596746,
+            0.597291,
+            0.58553,
+            0.536868
+          ],
+          "val_metrics": {
+            "n": 1045,
+            "mae": 0.648125,
+            "rmse": 0.829495,
+            "r2": -0.791666,
+            "pred_mean": 3.483,
+            "pred_sd": 0.5966,
+            "actual_mean": 3.51,
+            "actual_sd": 0.6197,
+            "pred_actual_sd_ratio": 0.9627,
+            "high_ml_ge_4.5_n": 71,
+            "high_ml_ge_4.5_mae": 1.511901,
+            "high_ml_ge_4.5_underprediction_rate": 0.9155
+          },
+          "test_metrics": {
+            "n": 1066,
+            "mae": 0.659514,
+            "rmse": 0.801942,
+            "r2": -0.563034,
+            "pred_mean": 3.4924,
+            "pred_sd": 0.2576,
+            "actual_mean": 3.1018,
+            "actual_sd": 0.6414,
+            "pred_actual_sd_ratio": 0.4016,
+            "high_ml_ge_4.5_n": 38,
+            "high_ml_ge_4.5_mae": 1.303901,
+            "high_ml_ge_4.5_underprediction_rate": 1.0
+          }
+        }
+      },
+      "baselines_test": {
+        "train_mean": {
+          "n": 1066,
+          "mae": 1.004624,
+          "rmse": 1.133324,
+          "r2": -2.121693,
+          "pred_mean": 4.0361,
+          "pred_sd": 0.0,
+          "actual_mean": 3.1018,
+          "actual_sd": 0.6414,
+          "pred_actual_sd_ratio": 0.0,
+          "high_ml_ge_4.5_n": 38,
+          "high_ml_ge_4.5_mae": 0.753361,
+          "high_ml_ge_4.5_underprediction_rate": 1.0
+        },
+        "train_median": {
+          "n": 1066,
+          "mae": 0.974203,
+          "rmse": 1.103742,
+          "r2": -1.960854,
+          "pred_mean": 4.0,
+          "pred_sd": 0.0,
+          "actual_mean": 3.1018,
+          "actual_sd": 0.6414,
+          "pred_actual_sd_ratio": 0.0,
+          "high_ml_ge_4.5_n": 38,
+          "high_ml_ge_4.5_mae": 0.789474,
+          "high_ml_ge_4.5_underprediction_rate": 1.0
+        },
+        "recent5_mean": {
+          "n": 1066,
+          "mae": 0.549887,
+          "rmse": 0.693483,
+          "r2": -0.168837,
+          "pred_mean": 3.0995,
+          "pred_sd": 0.3152,
+          "actual_mean": 3.1018,
+          "actual_sd": 0.6414,
+          "pred_actual_sd_ratio": 0.4914,
+          "high_ml_ge_4.5_n": 38,
+          "high_ml_ge_4.5_mae": 1.615263,
+          "high_ml_ge_4.5_underprediction_rate": 1.0
+        },
+        "recent20_mean": {
+          "n": 1066,
+          "mae": 0.515197,
+          "rmse": 0.656414,
+          "r2": -0.04722,
+          "pred_mean": 3.0993,
+          "pred_sd": 0.1724,
+          "actual_mean": 3.1018,
+          "actual_sd": 0.6414,
+          "pred_actual_sd_ratio": 0.2688,
+          "high_ml_ge_4.5_n": 38,
+          "high_ml_ge_4.5_mae": 1.682105,
+          "high_ml_ge_4.5_underprediction_rate": 1.0
+        }
+      }
+    },
+    "modern_regime_2020_2024": {
+      "protocol": "modern_regime_2020_2024",
+      "split_sizes": {
+        "train": 740,
+        "validation": 366,
+        "test_holdout": 415,
+        "unique_training_events_scaled": 759,
+        "train_range_utc": [
+          "2020-01-01T14:37:45Z",
+          "2022-12-20T21:21:17Z"
+        ],
+        "val_range_utc": [
+          "2023-01-27T05:51:33Z",
+          "2023-12-31T19:54:16Z"
+        ],
+        "test_range_utc": [
+          "2024-01-16T18:21:30Z",
+          "2024-12-30T20:11:07Z"
+        ]
+      },
+      "selected_by_validation": "tsai_LSTMPlus_BiLSTM",
+      "models": {
+        "tsai_LSTMPlus_BiLSTM": {
+          "architecture": "tsai_LSTMPlus_BiLSTM",
+          "parameters": 138369,
+          "best_epoch": 10,
+          "epochs_run": 18,
+          "fit_seconds": 5.17,
+          "train_huber_curve": [
+            2.970803,
+            2.615855,
+            1.760971,
+            0.686627,
+            0.247126,
+            0.258742,
+            0.230115,
+            0.233723,
+            0.225336,
+            0.220752,
+            0.216139,
+            0.220693,
+            0.210117,
+            0.216535,
+            0.215037,
+            0.204701,
+            0.212868,
+            0.198664
+          ],
+          "val_huber_curve": [
+            2.517965,
+            1.87622,
+            0.848884,
+            0.17643,
+            0.272721,
+            0.17214,
+            0.176085,
+            0.176653,
+            0.178167,
+            0.171091,
+            0.172424,
+            0.177079,
+            0.172866,
+            0.173164,
+            0.180175,
+            0.174846,
+            0.174842,
+            0.178256
+          ],
+          "val_metrics": {
+            "n": 366,
+            "mae": 0.47476,
+            "rmse": 0.596832,
+            "r2": 0.008426,
+            "pred_mean": 3.2835,
+            "pred_sd": 0.0632,
+            "actual_mean": 3.309,
+            "actual_sd": 0.5994,
+            "pred_actual_sd_ratio": 0.1055,
+            "high_ml_ge_4.5_n": 13,
+            "high_ml_ge_4.5_mae": 1.527022,
+            "high_ml_ge_4.5_underprediction_rate": 1.0
+          },
+          "test_metrics": {
+            "n": 415,
+            "mae": 0.465181,
+            "rmse": 0.579547,
+            "r2": -0.00978,
+            "pred_mean": 3.2591,
+            "pred_sd": 0.0591,
+            "actual_mean": 3.2769,
+            "actual_sd": 0.5767,
+            "pred_actual_sd_ratio": 0.1024,
+            "high_ml_ge_4.5_n": 11,
+            "high_ml_ge_4.5_mae": 1.535298,
+            "high_ml_ge_4.5_underprediction_rate": 1.0
+          }
+        },
+        "tsai_LSTM_FCNPlus_BiLSTM": {
+          "architecture": "tsai_LSTM_FCNPlus_BiLSTM",
+          "parameters": 436225,
+          "best_epoch": 7,
+          "epochs_run": 15,
+          "fit_seconds": 5.6,
+          "train_huber_curve": [
+            2.585551,
+            1.991833,
+            1.198235,
+            0.368491,
+            0.26314,
+            0.226403,
+            0.211446,
+            0.215771,
+            0.192402,
+            0.200873,
+            0.189647,
+            0.173889,
+            0.187897,
+            0.190103,
+            0.164666
+          ],
+          "val_huber_curve": [
+            2.553622,
+            2.109582,
+            1.079965,
+            0.233963,
+            0.2119,
+            0.283086,
+            0.182282,
+            0.18791,
+            0.180402,
+            0.185728,
+            0.181944,
+            0.184047,
+            0.191096,
+            0.206218,
+            0.204499
+          ],
+          "val_metrics": {
+            "n": 366,
+            "mae": 0.484402,
+            "rmse": 0.620007,
+            "r2": -0.070074,
+            "pred_mean": 3.2442,
+            "pred_sd": 0.1899,
+            "actual_mean": 3.309,
+            "actual_sd": 0.5994,
+            "pred_actual_sd_ratio": 0.3169,
+            "high_ml_ge_4.5_n": 13,
+            "high_ml_ge_4.5_mae": 1.601083,
+            "high_ml_ge_4.5_underprediction_rate": 1.0
+          },
+          "test_metrics": {
+            "n": 415,
+            "mae": 0.458455,
+            "rmse": 0.584288,
+            "r2": -0.026369,
+            "pred_mean": 3.2285,
+            "pred_sd": 0.198,
+            "actual_mean": 3.2769,
+            "actual_sd": 0.5767,
+            "pred_actual_sd_ratio": 0.3434,
+            "high_ml_ge_4.5_n": 11,
+            "high_ml_ge_4.5_mae": 1.577624,
+            "high_ml_ge_4.5_underprediction_rate": 1.0
+          }
+        }
+      },
+      "baselines_test": {
+        "train_mean": {
+          "n": 415,
+          "mae": 0.495785,
+          "rmse": 0.61962,
+          "r2": -0.154251,
+          "pred_mean": 3.5034,
+          "pred_sd": 0.0,
+          "actual_mean": 3.2769,
+          "actual_sd": 0.5767,
+          "pred_actual_sd_ratio": 0.0,
+          "high_ml_ge_4.5_n": 11,
+          "high_ml_ge_4.5_mae": 1.27844,
+          "high_ml_ge_4.5_underprediction_rate": 1.0
+        },
+        "train_median": {
+          "n": 415,
+          "mae": 0.494458,
+          "rmse": 0.618393,
+          "r2": -0.149684,
+          "pred_mean": 3.5,
+          "pred_sd": 0.0,
+          "actual_mean": 3.2769,
+          "actual_sd": 0.5767,
+          "pred_actual_sd_ratio": 0.0,
+          "high_ml_ge_4.5_n": 11,
+          "high_ml_ge_4.5_mae": 1.281818,
+          "high_ml_ge_4.5_underprediction_rate": 1.0
+        },
+        "recent5_mean": {
+          "n": 415,
+          "mae": 0.502506,
+          "rmse": 0.627158,
+          "r2": -0.182507,
+          "pred_mean": 3.2806,
+          "pred_sd": 0.2709,
+          "actual_mean": 3.2769,
+          "actual_sd": 0.5767,
+          "pred_actual_sd_ratio": 0.4697,
+          "high_ml_ge_4.5_n": 11,
+          "high_ml_ge_4.5_mae": 1.521818,
+          "high_ml_ge_4.5_underprediction_rate": 1.0
+        },
+        "recent20_mean": {
+          "n": 415,
+          "mae": 0.471386,
+          "rmse": 0.59349,
+          "r2": -0.058954,
+          "pred_mean": 3.2814,
+          "pred_sd": 0.1519,
+          "actual_mean": 3.2769,
+          "actual_sd": 0.5767,
+          "pred_actual_sd_ratio": 0.2634,
+          "high_ml_ge_4.5_n": 11,
+          "high_ml_ge_4.5_mae": 1.515455,
+          "high_ml_ge_4.5_underprediction_rate": 1.0
+        }
+      }
+    }
+  },
+  "shap_explanation": {
+    "shap_version": "0.54.1",
+    "explainer": "shap.GradientExplainer",
+    "evaluated_test_records": 64,
+    "background_records": 48,
+    "expected_base_ml": 3.917293,
+    "mean_completeness_mae_ml": 0.104555,
+    "feature_importance_mean_abs_shap": {
+      "event_rate_30d": 0.462449,
+      "historical_magnitude": 0.073665,
+      "std_magnitude_20": 0.073535,
+      "mean_depth_20_km": 0.065741,
+      "mean_magnitude_20": 0.061041,
+      "historical_longitude_deg": 0.020012,
+      "historical_latitude_deg": 0.01323,
+      "inter_event_days": 0.005375,
+      "std_depth_20_km": 0.004716,
+      "historical_depth_km": 0.004464
+    },
+    "plots": [
+      "tsai_bilstm_training_curves.png",
+      "tsai_bilstm_actual_vs_predicted.png",
+      "tsai_bilstm_shap_beeswarm.png"
+    ]
+  }
+}

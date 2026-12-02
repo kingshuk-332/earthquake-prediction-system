@@ -12,6 +12,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import seisbench
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT_CANDIDATE = SCRIPT_DIR.parent
 if str(REPO_ROOT_CANDIDATE) not in sys.path:
@@ -99,6 +101,7 @@ def main() -> int:
             "causality_boundary_proof": dataset.audit_manifest["causality_boundary_proof"],
             "threshold_summary": dataset.audit_manifest["threshold_summary"],
             "waveform_archive_status": dataset.audit_manifest["waveform_archive_status"],
+            "branch_a_backbone": f"seisbench {seisbench.__version__} ({cfg.model.branch_a_backbone})",
             "remediated_sha256_manifest": str(sha_manifest_path.relative_to(repo_root).as_posix()),
         },
         "validation": validation_report,
