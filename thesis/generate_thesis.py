@@ -17,6 +17,8 @@ from docx.shared import Inches, Pt
 # ─── Paths ───────────────────────────────────────────────────────────────────
 ROOT = Path(__file__).parent.parent  # /home/.../Earthquake_early_warning_and_prediction
 FIGURES = ROOT / "paper" / "figures"
+FUSION_FIGURES = ROOT / "seismic_fusion" / "outputs" / "figures"
+TSAI_FIGURES = ROOT / "bilstm new updated" / "tsai_bilstm_results" / "plots"
 OUT = Path(__file__).parent / "thesis_final.docx"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
@@ -397,11 +399,13 @@ toc_items = [
     ("    4.4 Temporal Attention Fusion Network", "25"),
     ("    4.5 Training Protocol and Hardware", "27"),
     ("Chapter 5: Results and Model Comparison", "29"),
-    ("    5.1 Detection Performance", "29"),
-    ("    5.2 Magnitude Estimation Performance", "32"),
-    ("    5.3 Statistical Significance", "35"),
-    ("    5.4 Explainability Analysis", "36"),
-    ("    5.5 Edge Deployment Profiling", "38"),
+    ("    5.1 Evaluation Metrics", "29"),
+    ("    5.2 Detection Performance", "30"),
+    ("    5.3 Magnitude Estimation Performance", "32"),
+    ("    5.4 Statistical Significance Testing", "34"),
+    ("    5.5 Explainability Analysis (XAI)", "35"),
+    ("    5.6 SeisBench Multi-Modal Fusion & tsai BiLSTM Evaluation", "39"),
+    ("    5.7 Edge-AIoT Deployment Profiling", "42"),
     ("Chapter 6: Discussion and Limitations", "40"),
     ("Chapter 7: Conclusion and Future Work", "43"),
     ("References", "45"),
@@ -435,12 +439,19 @@ figures_list = [
     ("Figure 5.1", "Detection metrics (F1, Precision, Recall, Accuracy) at 3.0 s horizon across four models", "30"),
     ("Figure 5.2", "Magnitude error progression across observation horizons (1.0 s, 2.0 s, 3.0 s)", "33"),
     ("Figure 5.3", "Confusion matrices for all four models at the 3.0 s horizon", "34"),
-    ("Figure 5.4", "SHAP feature importance for earthquake detection (CNN)", "36"),
-    ("Figure 5.5", "Temporal attention weights heatmap (Attention Fusion model)", "37"),
-    ("Figure 5.6", "Comparison of temporal attention weights and SHAP values for detection", "37"),
-    ("Figure 5.7", "SHAP feature importance for magnitude estimation (BiLSTM)", "38"),
-    ("Figure 5.8", "Feature-time SHAP heatmap for earthquake detection", "38"),
-    ("Figure 5.9", "Waveform-level SHAP explanations for magnitude estimation", "39"),
+    ("Figure 5.4", "Global Mean |SHAP| feature importance comparison (Detection vs. Peak Magnitude)", "36"),
+    ("Figure 5.5", "Official SHAP beeswarm summary for held-out Mw >= 5.0 exceedance detection logit", "36"),
+    ("Figure 5.6", "Official SHAP beeswarm summary for held-out peak magnitude estimation (Mw units)", "37"),
+    ("Figure 5.7", "Branch A causal kinematic sequence Mean |SHAP| heatmap and Temporal |SHAP| vs. BiGRU attention", "37"),
+    ("Figure 5.8", "Local SHAP waterfall explanation for the strongest held-out earthquake", "38"),
+    ("Figure 5.9", "SHAP dependence scatter plots for the top-4 multi-modal features", "38"),
+    ("Figure 5.10", "Held-out modality gate weights by magnitude regime and top-12 SHAP feature attributions", "39"),
+    ("Figure 5.11", "Multi-threshold Precision–Recall curves for the SeisBench multi-modal fusion ensemble", "40"),
+    ("Figure 5.12", "Probability calibration and reliability curves for the SeisBench multi-modal fusion ensemble", "40"),
+    ("Figure 5.13", "Learned modality gate-weight distributions across Branches A, B, and C", "41"),
+    ("Figure 5.14", "timeseriesAI/tsai BiLSTM (LSTMPlus vs. LSTM_FCNPlus) Huber training and validation curves", "41"),
+    ("Figure 5.15", "timeseriesAI/tsai BiLSTM held-out actual vs. predicted magnitude diagnostics", "42"),
+    ("Figure 5.16", "Official SHAP beeswarm summary for the tsai LSTMPlus BiLSTM catalog model", "42"),
 ]
 for fig_no, caption, pg in figures_list:
     p = doc.add_paragraph()
@@ -1149,48 +1160,73 @@ body(doc, (
 
 add_section(doc, "5.5 Explainability Analysis (XAI)")
 body(doc, (
-    "SHAP (SHapley Additive exPlanations; Lundberg & Lee, 2017) Expected Gradients "
-    "(Erion et al., 2021) were computed using paired training background reference samples. "
-    "For each record, SHAP values quantify the contribution of each model input feature "
-    "relative to the expected baseline prediction. Features with consistently high "
-    "absolute SHAP values across the explanation cohort are identified as the "
-    "primary discriminating inputs."
+    "Explainable AI attributions were computed using the official shap 0.54.1 library "
+    "(Lundberg & Lee, 2017) via shap.GradientExplainer (Expected Gradients; Erion et al., 2021) "
+    "strictly on the held-out final walk-forward test fold (n = 64 SHAP evaluation records "
+    "calibrated against n = 48 chronologically prior inner-training background records, alongside "
+    "n = 3,662 held-out records for stratified modality gate-weight analysis). Across held-out "
+    "evaluations, the multi-modal ensemble achieved a mean completeness residual MAE of 0.0616 "
+    "logits for Mw >= 5.0 exceedance detection and 0.0325 Mw for peak magnitude estimation."
 ))
 body(doc, (
-    "For earthquake detection, RMS Amplitude (f1) and First-Difference Energy (f4) are "
-    "the top two discriminating features across all four models. This finding is physically "
-    "interpretable: P-wave arrivals are characterized by an abrupt increase in signal "
-    "energy (high RMS) and a sharp onset gradient (high FDE). The Zero Crossing Rate (f3) "
-    "and Spectral Centroid (f6) are ranked third and fourth, consistent with the higher "
-    "frequency content of P-waves relative to background noise."
-))
-body(doc, (
-    "For magnitude estimation, the Spectral Centroid (f6) and Peak Absolute Amplitude (f2) "
-    "emerge as the top contributors. This aligns with the Brune source model: larger "
-    "magnitude earthquakes have lower corner frequencies (shifting the spectral centroid "
-    "downward) and higher peak amplitudes. Notably, the Kurtosis feature (f5) exhibits "
-    "negative SHAP values for magnitude estimation, indicating that more impulsive "
-    "(high-kurtosis) P-wave arrivals are associated with smaller predicted magnitudes — "
-    "consistent with the sharp, high-frequency character of small-magnitude events."
-))
-body(doc, (
-    "The temporal attention weights of the Attention Fusion model concentrate on the "
-    "initial 0.3–0.5 seconds of the P-wave window, coinciding with the first-motion "
-    "onset region. This confirms that the attention mechanism successfully localizes "
-    "the most physically informative part of the signal without any explicit supervision "
-    "on onset timing."
+    "For Mw >= 5.0 exceedance detection across 28 grouped physics features, the top Branch A "
+    "kinematic sequence drivers are past_mw_homogenized (0.2508), past_log1p_interevent_hours "
+    "(0.2390), and past_log1p_depth_km (0.2129). In Branch B (3D station geodesic GNN), "
+    "station_log1p_count_90d (0.0562) and station_log1p_days_since_last_eq (0.0553) dominate, "
+    "while Branch C (catalog/ETAS physics) is led by log1p_benioff_180d (0.0525), origin_doy_sin "
+    "(0.0517), and gr_b_value_180d (0.0470). Figure 5.4 through Figure 5.10 present the global "
+    "SHAP rankings, beeswarm distributions, temporal attribution heatmaps vs. BiGRU pooling "
+    "attention, local waterfall breakdown, top-4 dependence plots, and regime-stratified gate weights."
 ))
 
-add_figure(doc, FIGURES / "detection_feature_importance.png",
-           "Figure 5.4: SHAP feature importance for earthquake detection (CNN model).\n(Source: paper/figures/detection_feature_importance.png)")
-add_figure(doc, FIGURES / "temporal_attention_weights.png",
-           "Figure 5.5: Temporal attention weight heatmap (Attention Fusion model).\n(Source: paper/figures/temporal_attention_weights.png)")
-add_figure(doc, FIGURES / "detection_attention_vs_shap.png",
-           "Figure 5.6: Comparison of attention weights and SHAP values for detection.\n(Source: paper/figures/detection_attention_vs_shap.png)")
-add_figure(doc, FIGURES / "magnitude_feature_importance.png",
-           "Figure 5.7: SHAP feature importance for magnitude estimation.\n(Source: paper/figures/magnitude_feature_importance.png)")
+add_figure(doc, FUSION_FIGURES / "shap_bar_global_importance.png",
+           "Figure 5.4: Global Mean |SHAP| feature importance comparison for detection and peak magnitude.\n(Source: seismic_fusion/outputs/figures/shap_bar_global_importance.png)")
+add_figure(doc, FUSION_FIGURES / "shap_beeswarm_detection.png",
+           "Figure 5.5: Official SHAP beeswarm summary for held-out Mw >= 5.0 exceedance detection logit.\n(Source: seismic_fusion/outputs/figures/shap_beeswarm_detection.png)")
+add_figure(doc, FUSION_FIGURES / "shap_beeswarm_magnitude.png",
+           "Figure 5.6: Official SHAP beeswarm summary for held-out peak magnitude estimation (Mw units).\n(Source: seismic_fusion/outputs/figures/shap_beeswarm_magnitude.png)")
+add_figure(doc, FUSION_FIGURES / "shap_branch_a_temporal_and_attention.png",
+           "Figure 5.7: Branch A causal kinematic sequence Mean |SHAP| heatmap and Temporal |SHAP| vs. BiGRU attention.\n(Source: seismic_fusion/outputs/figures/shap_branch_a_temporal_and_attention.png)")
+add_figure(doc, FUSION_FIGURES / "shap_waterfall_local_strong_eq.png",
+           "Figure 5.8: Local SHAP waterfall explanation for the strongest held-out earthquake.\n(Source: seismic_fusion/outputs/figures/shap_waterfall_local_strong_eq.png)")
+add_figure(doc, FUSION_FIGURES / "shap_dependence_scatter.png",
+           "Figure 5.9: SHAP dependence scatter plots for the top-4 multi-modal features.\n(Source: seismic_fusion/outputs/figures/shap_dependence_scatter.png)")
+add_figure(doc, FUSION_FIGURES / "xai_feature_and_gate_attributions.png",
+           "Figure 5.10: Held-out modality gate weights by magnitude regime and top-12 SHAP feature attributions.\n(Source: seismic_fusion/outputs/figures/xai_feature_and_gate_attributions.png)")
 
-add_section(doc, "5.6 Edge-AIoT Deployment Profiling")
+add_section(doc, "5.6 SeisBench Multi-Modal Fusion & tsai BiLSTM Evaluation")
+body(doc, (
+    "In addition to the synthetic 3.0 s horizon benchmark, the active catalog fusion pipeline was "
+    "upgraded with an official SeisBench 0.12.5 EQTransformer ResCNNStack + BiLSTMStack encoder "
+    "(Mousavi et al., 2020) in Branch A, fused via learned softmax gating with Branch B (3D ECEF "
+    "geodesic station GNN) and Branch C (ETAS/Gutenberg–Richter catalog physics). Across the "
+    "3,662 held-out test records, learned modality gate weights averaged 0.4821 for Branch A, "
+    "0.2006 for Branch B, and 0.3173 for Branch C (Figure 5.11–Figure 5.13)."
+))
+body(doc, (
+    "For the standalone sequence-20 catalog BiLSTM benchmark under a strict chronological 70/15/15 "
+    "split (train n = 4,954; validation n = 1,045; held-out test n = 1,066), official "
+    "timeseriesAI/tsai 1.0.1 models were compared under Huber validation selection. tsai "
+    "LSTMPlus(bidirectional=True) (138,369 parameters) outperformed LSTM_FCNPlus(bidirectional=True) "
+    "(436,225 parameters), achieving held-out test MAE = 0.5319, RMSE = 0.6574, and a predicted-to-"
+    "actual standard deviation ratio of 0.0718—confirming strong-event variance compression on "
+    "catalog-only inputs (Figure 5.14–Figure 5.16)."
+))
+
+add_figure(doc, FUSION_FIGURES / "pr_curves_multi_threshold.png",
+           "Figure 5.11: Multi-threshold Precision–Recall curves for the SeisBench multi-modal fusion ensemble.\n(Source: seismic_fusion/outputs/figures/pr_curves_multi_threshold.png)")
+add_figure(doc, FUSION_FIGURES / "reliability_calibration_curves.png",
+           "Figure 5.12: Probability calibration and reliability curves for the SeisBench multi-modal fusion ensemble.\n(Source: seismic_fusion/outputs/figures/reliability_calibration_curves.png)")
+add_figure(doc, FUSION_FIGURES / "gate_weight_distributions.png",
+           "Figure 5.13: Learned modality gate-weight distributions across Branches A, B, and C.\n(Source: seismic_fusion/outputs/figures/gate_weight_distributions.png)")
+add_figure(doc, TSAI_FIGURES / "tsai_bilstm_training_curves.png",
+           "Figure 5.14: timeseriesAI/tsai BiLSTM (LSTMPlus vs. LSTM_FCNPlus) Huber training and validation curves.\n(Source: bilstm new updated/tsai_bilstm_results/plots/tsai_bilstm_training_curves.png)")
+add_figure(doc, TSAI_FIGURES / "tsai_bilstm_actual_vs_predicted.png",
+           "Figure 5.15: timeseriesAI/tsai BiLSTM held-out actual vs. predicted magnitude diagnostics.\n(Source: bilstm new updated/tsai_bilstm_results/plots/tsai_bilstm_actual_vs_predicted.png)")
+add_figure(doc, TSAI_FIGURES / "tsai_bilstm_shap_beeswarm.png",
+           "Figure 5.16: Official SHAP beeswarm summary for the tsai LSTMPlus BiLSTM catalog model.\n(Source: bilstm new updated/tsai_bilstm_results/plots/tsai_bilstm_shap_beeswarm.png)")
+
+add_section(doc, "5.7 Edge-AIoT Deployment Profiling")
 body(doc, (
     "To assess the feasibility of deploying trained models on resource-constrained hardware "
     "for real-time EEW applications, all four models were profiled for parameter count, "
