@@ -1392,26 +1392,13 @@ def add_apa_ref(doc, segments):
     return p
 
 apa_references = [
+    # ── 2025 ──────────────────────────────────────────────────────────────────
     [
         ("Ahamad, F., & Singh, V. K. (2025). Deep learning approaches for earthquake forecasting and early warning systems in seismically active regions. ", False),
         ("International Journal of Scientific Research in Science and Technology", True),
         (", ", False),
         ("12", True),
         ("(3), 922–930. https://doi.org/10.32628/IJSRST25123112", False),
-    ],
-    [
-        ("Allen, R. M., & Kanamori, H. (2003). The potential for earthquake early warning in Southern California. ", False),
-        ("Science", True),
-        (", ", False),
-        ("300", True),
-        ("(5620), 786–789. https://doi.org/10.1126/science.1080912", False),
-    ],
-    [
-        ("Allen, R. M., & Melgar, D. (2019). Earthquake early warning: Advances, scientific challenges, and societal needs. ", False),
-        ("Annual Review of Earth and Planetary Sciences", True),
-        (", ", False),
-        ("47", True),
-        (", 361–388. https://doi.org/10.1146/annurev-earth-053018-060457", False),
     ],
     [
         ("Arsenault, P.-D., Wang, S., & Patenaude, J.-M. (2025). A survey of explainable artificial intelligence (XAI) in financial time series forecasting. ", False),
@@ -1421,47 +1408,9 @@ apa_references = [
         ("(10), Article 265. https://doi.org/10.1145/3729531", False),
     ],
     [
-        ("Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. ", False),
-        ("International Conference on Learning Representations (ICLR 2015)", True),
-        (". https://arxiv.org/abs/1409.0473", False),
-    ],
-    [
-        ("Boore, D. M. (2003). Simulation of ground motion using the stochastic method. ", False),
-        ("Pure and Applied Geophysics", True),
-        (", ", False),
-        ("160", True),
-        ("(3), 635–676. https://doi.org/10.1007/PL00012553", False),
-    ],
-    [
-        ("Brune, J. N. (1970). Tectonic stress and the spectra of seismic shear waves from earthquakes. ", False),
-        ("Journal of Geophysical Research", True),
-        (", ", False),
-        ("75", True),
-        ("(26), 4997–5009. https://doi.org/10.1029/JB075i026p04997", False),
-    ],
-    [
-        ("Bureau of Indian Standards. (2016). ", False),
-        ("Criteria for earthquake resistant design of structures: Part 1 General provisions and buildings", True),
-        (" (IS 1893-1, 6th rev.). Bureau of Indian Standards.", False),
-    ],
-    [
-        ("Chamola, V., Hassija, V., Sulthana, A. R., Ghosh, D., Dhingra, D., & Sikdar, B. (2023). A review of trustworthy and explainable artificial intelligence (XAI). ", False),
-        ("IEEE Access", True),
-        (", ", False),
-        ("11", True),
-        (", 78994–79015. https://doi.org/10.1109/ACCESS.2023.3294569", False),
-    ],
-    [
         ("Chaudhary, D., Uppara, R. B., Kumar, S. S., Ambekar, R. V., Prasanth, P. P., & Pulugu, D. (2025). An innovative method for earthquake prediction system based on LSTM-GAN model. In S. P. J. Christydass, N. Nurhayati, & S. Kannadhasan (Eds.), ", False),
         ("Hybrid and advanced technologies", True),
         (" (pp. 113–118). CRC Press. https://doi.org/10.1201/9781003559115-20", False),
-    ],
-    [
-        ("Erion, G., Janizek, J. D., Sturmfels, P., Lundberg, S. M., & Lee, S.-I. (2021). Improving performance of deep learning models with axiomatic attribution priors and expected gradients. ", False),
-        ("Nature Machine Intelligence", True),
-        (", ", False),
-        ("3", True),
-        ("(7), 620–631. https://doi.org/10.1038/s42256-021-00343-w", False),
     ],
     [
         ("Esposito, M., Belli, A., Falaschetti, L., Palma, L., & Pierleoni, P. (2025). An AI-IoT system for earthquake early warning on resource constrained devices. ", False),
@@ -1476,67 +1425,11 @@ apa_references = [
         ("(4), 200–205. https://doi.org/10.36348/sjet.2025.v10i04.010", False),
     ],
     [
-        ("Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. ", False),
-        ("Neural Computation", True),
-        (", ", False),
-        ("9", True),
-        ("(8), 1735–1780. https://doi.org/10.1162/neco.1997.9.8.1735", False),
-    ],
-    [
-        ("Huber, P. J. (1964). Robust estimation of a location parameter. ", False),
-        ("The Annals of Mathematical Statistics", True),
-        (", ", False),
-        ("35", True),
-        ("(1), 73–101. https://doi.org/10.1214/aoms/1177703732", False),
-    ],
-    [
-        ("Jena, R., Shanableh, A., Al-Ruzouq, R., Pradhan, B., Gibril, M. B. A., Ghorbanzadeh, O., Atzberger, C., Khalil, M. A., Mittal, H., & Ghamisi, P. (2023). An integration of deep learning and transfer learning for earthquake-risk assessment in the Eurasian region. ", False),
-        ("Remote Sensing", True),
-        (", ", False),
-        ("15", True),
-        ("(15), Article 3759. https://doi.org/10.3390/rs15153759", False),
-    ],
-    [
-        ("Kanamori, H. (2005). Real-time seismology and earthquake damage mitigation. ", False),
-        ("Annual Review of Earth and Planetary Sciences", True),
-        (", ", False),
-        ("33", True),
-        (", 195–214. https://doi.org/10.1146/annurev.earth.33.092203.122626", False),
-    ],
-    [
-        ("Longo, L., Brcic, M., Cabitza, F., Choi, J., Confalonieri, R., Del Ser, J., Guidotti, R., Hayashi, Y., Herrera, F., Holzinger, A., Jiang, R., Khosravi, H., Lecue, F., Malgieri, G., Páez, A., Samek, W., Schneider, J., Speith, T., & Stumpf, S. (2024). Explainable artificial intelligence (XAI) 2.0: A manifesto of open challenges and interdisciplinary research directions. ", False),
-        ("Information Fusion", True),
-        (", ", False),
-        ("106", True),
-        (", Article 102301. https://doi.org/10.1016/j.inffus.2024.102301", False),
-    ],
-    [
-        ("Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. ", False),
-        ("Advances in Neural Information Processing Systems", True),
-        (", ", False),
-        ("30", True),
-        (", 4768–4777.", False),
-    ],
-    [
-        ("Mersha, M., Lam, K., Wood, J., AlShami, A. K., & Kalita, J. (2024). Explainable artificial intelligence: A survey of needs, techniques, applications, and future direction. ", False),
-        ("Neurocomputing", True),
-        (", ", False),
-        ("599", True),
-        (", Article 128111. https://doi.org/10.1016/j.neucom.2024.128111", False),
-    ],
-    [
         ("Mittal, H., Pal, S., Kumar, R., Saini, A., Wu, Y.-M., Ammani, A., Patel, R. C., Sandeep, & Mishra, O. P. (2025). India's earthquake early warning systems: A review of developments and challenges. ", False),
         ("Surveys in Geophysics", True),
         (", ", False),
         ("46", True),
         ("(2), 529–553. https://doi.org/10.1007/s10712-025-09875-x", False),
-    ],
-    [
-        ("Mousavi, S. M., Ellsworth, W. L., Zhu, W., Chuang, L. Y., & Beroza, G. C. (2020). Earthquake transformer—an attentive deep-learning model for simultaneous earthquake detection and phase picking. ", False),
-        ("Nature Communications", True),
-        (", ", False),
-        ("11", True),
-        ("(1), Article 3952. https://doi.org/10.1038/s41467-020-17591-w", False),
     ],
     [
         ("Murray, D., Stankovic, L., Stankovic, V., Pytharouli, S., White, A., Dashwood, B., & Chambers, J. (2025). Characterisation of precursory seismic activity towards early warning of landslides via semi-supervised learning. ", False),
@@ -1555,12 +1448,138 @@ apa_references = [
         ("Earthquake damage grades prediction using an ensemble approach integrating advanced machine and deep learning models", True),
         (". arXiv. https://arxiv.org/abs/2506.22129", False),
     ],
+    # ── 2024 ──────────────────────────────────────────────────────────────────
+    [
+        ("Longo, L., Brcic, M., Cabitza, F., Choi, J., Confalonieri, R., Del Ser, J., Guidotti, R., Hayashi, Y., Herrera, F., Holzinger, A., Jiang, R., Khosravi, H., Lecue, F., Malgieri, G., Páez, A., Samek, W., Schneider, J., Speith, T., & Stumpf, S. (2024). Explainable artificial intelligence (XAI) 2.0: A manifesto of open challenges and interdisciplinary research directions. ", False),
+        ("Information Fusion", True),
+        (", ", False),
+        ("106", True),
+        (", Article 102301. https://doi.org/10.1016/j.inffus.2024.102301", False),
+    ],
+    [
+        ("Mersha, M., Lam, K., Wood, J., AlShami, A. K., & Kalita, J. (2024). Explainable artificial intelligence: A survey of needs, techniques, applications, and future direction. ", False),
+        ("Neurocomputing", True),
+        (", ", False),
+        ("599", True),
+        (", Article 128111. https://doi.org/10.1016/j.neucom.2024.128111", False),
+    ],
+    [
+        ("Xie, Y. (2024). ", False),
+        ("Deep learning in earthquake engineering: A comprehensive review", True),
+        (". arXiv. https://arxiv.org/abs/2405.09021", False),
+    ],
+    # ── 2023 ──────────────────────────────────────────────────────────────────
+    [
+        ("Chamola, V., Hassija, V., Sulthana, A. R., Ghosh, D., Dhingra, D., & Sikdar, B. (2023). A review of trustworthy and explainable artificial intelligence (XAI). ", False),
+        ("IEEE Access", True),
+        (", ", False),
+        ("11", True),
+        (", 78994–79015. https://doi.org/10.1109/ACCESS.2023.3294569", False),
+    ],
+    [
+        ("Jena, R., Shanableh, A., Al-Ruzouq, R., Pradhan, B., Gibril, M. B. A., Ghorbanzadeh, O., Atzberger, C., Khalil, M. A., Mittal, H., & Ghamisi, P. (2023). An integration of deep learning and transfer learning for earthquake-risk assessment in the Eurasian region. ", False),
+        ("Remote Sensing", True),
+        (", ", False),
+        ("15", True),
+        ("(15), Article 3759. https://doi.org/10.3390/rs15153759", False),
+    ],
+    # ── 2022 ──────────────────────────────────────────────────────────────────
+    [
+        ("Silva-Lopez, R., Baker, J. W., & Poulos, A. (2022). Deep learning–based retrofitting and seismic risk assessment of road networks. ", False),
+        ("Journal of Computing in Civil Engineering", True),
+        (", ", False),
+        ("36", True),
+        ("(2), Article 04021038. https://doi.org/10.1061/(ASCE)CP.1943-5487.0001006", False),
+    ],
+    # ── 2021 ──────────────────────────────────────────────────────────────────
+    [
+        ("Erion, G., Janizek, J. D., Sturmfels, P., Lundberg, S. M., & Lee, S.-I. (2021). Improving performance of deep learning models with axiomatic attribution priors and expected gradients. ", False),
+        ("Nature Machine Intelligence", True),
+        (", ", False),
+        ("3", True),
+        ("(7), 620–631. https://doi.org/10.1038/s42256-021-00343-w", False),
+    ],
+    # ── 2020 ──────────────────────────────────────────────────────────────────
+    [
+        ("Mousavi, S. M., Ellsworth, W. L., Zhu, W., Chuang, L. Y., & Beroza, G. C. (2020). Earthquake transformer—an attentive deep-learning model for simultaneous earthquake detection and phase picking. ", False),
+        ("Nature Communications", True),
+        (", ", False),
+        ("11", True),
+        ("(1), Article 3952. https://doi.org/10.1038/s41467-020-17591-w", False),
+    ],
+    # ── 2019 ──────────────────────────────────────────────────────────────────
+    [
+        ("Allen, R. M., & Melgar, D. (2019). Earthquake early warning: Advances, scientific challenges, and societal needs. ", False),
+        ("Annual Review of Earth and Planetary Sciences", True),
+        (", ", False),
+        ("47", True),
+        (", 361–388. https://doi.org/10.1146/annurev-earth-053018-060457", False),
+    ],
+    [
+        ("Zhu, W., & Beroza, G. C. (2019). PhaseNet: A deep-neural-network-based seismic arrival-time picking method. ", False),
+        ("Geophysical Journal International", True),
+        (", ", False),
+        ("216", True),
+        ("(1), 261–273. https://doi.org/10.1093/gji/ggy423", False),
+    ],
+    # ── 2018 ──────────────────────────────────────────────────────────────────
     [
         ("Perol, T., Gharbi, M., & Denolle, M. (2018). Convolutional neural network for earthquake detection and location. ", False),
         ("Science Advances", True),
         (", ", False),
         ("4", True),
         ("(2), Article e1700578. https://doi.org/10.1126/sciadv.1700578", False),
+    ],
+    # ── 2017 ──────────────────────────────────────────────────────────────────
+    [
+        ("Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. ", False),
+        ("Advances in Neural Information Processing Systems", True),
+        (", ", False),
+        ("30", True),
+        (", 4768–4777.", False),
+    ],
+    # ── 2016 ──────────────────────────────────────────────────────────────────
+    [
+        ("Bureau of Indian Standards. (2016). ", False),
+        ("Criteria for earthquake resistant design of structures: Part 1 General provisions and buildings", True),
+        (" (IS 1893-1, 6th rev.).", False),
+    ],
+    # ── 2015 ──────────────────────────────────────────────────────────────────
+    [
+        ("Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. ", False),
+        ("International Conference on Learning Representations (ICLR 2015)", True),
+        (". https://arxiv.org/abs/1409.0473", False),
+    ],
+    # ── 2005 ──────────────────────────────────────────────────────────────────
+    [
+        ("Kanamori, H. (2005). Real-time seismology and earthquake damage mitigation. ", False),
+        ("Annual Review of Earth and Planetary Sciences", True),
+        (", ", False),
+        ("33", True),
+        (", 195–214. https://doi.org/10.1146/annurev.earth.33.092203.122626", False),
+    ],
+    # ── 2003 ──────────────────────────────────────────────────────────────────
+    [
+        ("Allen, R. M., & Kanamori, H. (2003). The potential for earthquake early warning in Southern California. ", False),
+        ("Science", True),
+        (", ", False),
+        ("300", True),
+        ("(5620), 786–789. https://doi.org/10.1126/science.1080912", False),
+    ],
+    [
+        ("Boore, D. M. (2003). Simulation of ground motion using the stochastic method. ", False),
+        ("Pure and Applied Geophysics", True),
+        (", ", False),
+        ("160", True),
+        ("(3), 635–676. https://doi.org/10.1007/PL00012553", False),
+    ],
+    # ── 1997 ──────────────────────────────────────────────────────────────────
+    [
+        ("Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. ", False),
+        ("Neural Computation", True),
+        (", ", False),
+        ("9", True),
+        ("(8), 1735–1780. https://doi.org/10.1162/neco.1997.9.8.1735", False),
     ],
     [
         ("Schuster, M., & Paliwal, K. K. (1997). Bidirectional recurrent neural networks. ", False),
@@ -1569,24 +1588,21 @@ apa_references = [
         ("45", True),
         ("(11), 2673–2681. https://doi.org/10.1109/78.650093", False),
     ],
+    # ── 1970 ──────────────────────────────────────────────────────────────────
     [
-        ("Silva-Lopez, R., Baker, J. W., & Poulos, A. (2022). Deep learning–based retrofitting and seismic risk assessment of road networks. ", False),
-        ("Journal of Computing in Civil Engineering", True),
+        ("Brune, J. N. (1970). Tectonic stress and the spectra of seismic shear waves from earthquakes. ", False),
+        ("Journal of Geophysical Research", True),
         (", ", False),
-        ("36", True),
-        ("(2), Article 04021038. https://doi.org/10.1061/(ASCE)CP.1943-5487.0001006", False),
+        ("75", True),
+        ("(26), 4997–5009. https://doi.org/10.1029/JB075i026p04997", False),
     ],
+    # ── 1964 ──────────────────────────────────────────────────────────────────
     [
-        ("Xie, Y. (2024). ", False),
-        ("Deep learning in earthquake engineering: A comprehensive review", True),
-        (". arXiv. https://arxiv.org/abs/2405.09021", False),
-    ],
-    [
-        ("Zhu, W., & Beroza, G. C. (2019). PhaseNet: A deep-neural-network-based seismic arrival-time picking method. ", False),
-        ("Geophysical Journal International", True),
+        ("Huber, P. J. (1964). Robust estimation of a location parameter. ", False),
+        ("The Annals of Mathematical Statistics", True),
         (", ", False),
-        ("216", True),
-        ("(1), 261–273. https://doi.org/10.1093/gji/ggy423", False),
+        ("35", True),
+        ("(1), 73–101. https://doi.org/10.1214/aoms/1177703732", False),
     ],
 ]
 for segments in apa_references:
