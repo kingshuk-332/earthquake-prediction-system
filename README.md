@@ -11,7 +11,7 @@ Earthquake Early Warning (EEW) systems detect fast-traveling compressional ($P$)
 This repository implements an end-to-end **physics-informed synthetic seismic waveform simulator**, causal feature/window extraction pipelines, **four deep learning EEW architectures**, **independent leakage & provenance audits**, **SHAP Expected Gradients explainability**, an **IEEEtran research manuscript**, and the **B.Tech. Minor Project thesis**.
 
 > **Important Scope & Scientific Disclaimer:**
-> The source file [`dataset_2.csv`](dataset_2.csv) contains historical earthquake catalog metadata ($N = 8,089$ events), not recorded continuous station seismograms. All waveform and ambient noise traces are **100% synthetically generated** using physics-informed forward modeling with **oracle $P$-arrival alignment**. Accordingly, this project is a **controlled architectural research benchmark**—it does not establish operational real-time triggering, streaming detection latency, or real-world earthquake prediction performance.
+> The source file [`ncs_dataset.csv`](ncs_dataset.csv) contains historical earthquake catalog metadata ($N = 8,089$ events), not recorded continuous station seismograms. All waveform and ambient noise traces are **100% synthetically generated** using physics-informed forward modeling with **oracle $P$-arrival alignment**. Accordingly, this project is a **controlled architectural research benchmark**—it does not establish operational real-time triggering, streaming detection latency, or real-world earthquake prediction performance.
 
 ---
 
@@ -119,7 +119,7 @@ From [`explainability/final_attention_shap_v1/shap_explainability_report.md`](ex
 
 ```text
 .
-├── dataset_2.csv                                # Historical seismic catalog metadata (8,089 events)
+├── ncs_dataset.csv                                # Historical seismic catalog metadata (8,089 events)
 ├── preprocess.py / preprocess_dl_temporal.py    # Early catalog EDA & tabular preprocessing pipelines
 ├── cnn/
 │   └── cnn wave/

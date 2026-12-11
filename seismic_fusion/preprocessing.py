@@ -221,7 +221,7 @@ def ingest_and_assemble_fusion_dataset(
     config: PipelineConfig | None = None,
 ) -> AssembledFusionDataset:
     """
-    Ingests real `dataset_2.csv`, enforces `valid + flagged == total_raw`, constructs the
+    Ingests real `ncs_dataset.csv`, enforces `valid + flagged == total_raw`, constructs the
     3D ECEF station graph, and assembles strictly causal multi-modal feature tensors
     (`t <= t_origin`) paired with strictly forward targets (`t_origin < t <= t_origin + H`).
     """

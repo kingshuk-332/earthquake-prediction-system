@@ -103,8 +103,8 @@ class TestPipelineVerification(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_path = Path(tmpdir)
-            df_corrupt = pd.read_csv(self.repo_root / "dataset_2.csv", nrows=25).drop(columns=["Magnitude_Value"])
-            (tmp_path / "dataset_2.csv").write_text(df_corrupt.to_csv(index=False), encoding="utf-8")
+            df_corrupt = pd.read_csv(self.repo_root / "ncs_dataset.csv", nrows=25).drop(columns=["Magnitude_Value"])
+            (tmp_path / "ncs_dataset.csv").write_text(df_corrupt.to_csv(index=False), encoding="utf-8")
             with self.assertRaises(ValueError):
                 run_preprocessing(tmp_path, self.cfg)
             with self.assertRaises(ValueError):
@@ -311,8 +311,8 @@ class TestPipelineVerification(unittest.TestCase):
         """
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_root = Path(tmpdir)
-            df_sub = pd.read_csv(self.repo_root / "dataset_2.csv").tail(450).reset_index(drop=True)
-            (tmp_root / "dataset_2.csv").write_text(df_sub.to_csv(index=False), encoding="utf-8")
+            df_sub = pd.read_csv(self.repo_root / "ncs_dataset.csv").tail(450).reset_index(drop=True)
+            (tmp_root / "ncs_dataset.csv").write_text(df_sub.to_csv(index=False), encoding="utf-8")
 
             cfg_10d = PipelineConfig(
                 validation=ValidationConfig(
@@ -353,7 +353,7 @@ class TestPipelineVerification(unittest.TestCase):
 
             tmp_mut = Path(tmpdir) / "mut"
             tmp_mut.mkdir()
-            (tmp_mut / "dataset_2.csv").write_text(df_mut.to_csv(index=False), encoding="utf-8")
+            (tmp_mut / "ncs_dataset.csv").write_text(df_mut.to_csv(index=False), encoding="utf-8")
             ds_mut = ingest_and_assemble_fusion_dataset(tmp_mut, cfg_10d)
 
             # First 200 anchors lie strictly before the mutated tail
@@ -520,14 +520,14 @@ class TestPipelineVerification(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_root = Path(tmpdir)
-            df_sub = pd.read_csv(self.repo_root / "dataset_2.csv").tail(200).reset_index(drop=True)
-            (tmp_root / "dataset_2.csv").write_text(df_sub.to_csv(index=False), encoding="utf-8")
+            df_sub = pd.read_csv(self.repo_root / "ncs_dataset.csv").tail(200).reset_index(drop=True)
+            (tmp_root / "ncs_dataset.csv").write_text(df_sub.to_csv(index=False), encoding="utf-8")
             ds_clean = tsai_mod.build_ml_seq20_dataset(tmp_root, seq_len=20)
 
             df_mut = df_sub.copy()
             df_mut.loc[len(df_mut) - 40 :, "Magnitude_Value"] = 8.8
             df_mut.loc[len(df_mut) - 40 :, "Depth_km"] = 350.0
-            (tmp_root / "dataset_2.csv").write_text(df_mut.to_csv(index=False), encoding="utf-8")
+            (tmp_root / "ncs_dataset.csv").write_text(df_mut.to_csv(index=False), encoding="utf-8")
             ds_mut = tsai_mod.build_ml_seq20_dataset(tmp_root, seq_len=20)
 
             safe_k = len(ds_clean["y"]) - 60

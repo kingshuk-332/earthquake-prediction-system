@@ -1,7 +1,7 @@
 """
 Leak-Free Temporal Preprocessing for Seismic Activity Forecasting
 =================================================================
-Reads:  dataset_2.csv (NEVER modified)
+Reads:  ncs_dataset.csv (NEVER modified)
 Writes:
   - preprocessed_dl_temporal.csv    -- chronologically ordered, train-only scaled feature set
   - dl_temporal_scaler.pkl          -- train-only MinMaxScaler + inter-event cap metadata

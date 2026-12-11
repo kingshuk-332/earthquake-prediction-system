@@ -55,7 +55,7 @@ The manuscript has been expanded into an exhaustive, 18-page transaction-grade j
 | Item | Identifier in Paper | Description | Verification Source | Status |
 |:---|:---|:---|:---|:---:|
 | Table 1 | `tab:literature_clusters` | Strategic Thematic Clustering of Seismological DL and XAI Literature | `Research Papers/Literature_Review.pdf` | Verified |
-| Table 2 | `tab:catalog_stats` | Seismotectonic Envelope and Catalog Metadata Statistics ($N=8,089$) | `dataset_2.csv` | Verified |
+| Table 2 | `tab:catalog_stats` | Seismotectonic Envelope and Catalog Metadata Statistics ($N=8,089$) | `ncs_dataset.csv` | Verified |
 | Table 3 | `tab:sim_params` | Physics-Informed Waveform Simulation Parameters | `improved_waveform_generator.py` | Verified |
 | Table 4 | `tab:input_shapes` | Input Tensor Dimensions Across Horizons | `phase10_generate_classification_dataset.py` | Verified |
 | Table 5 | `tab:architecture_summary` | Architectural Specifications, Layer Dimensions, and Parameter Counts | `final_attention_report.md` | Verified |

@@ -11,7 +11,7 @@
 - **Working Title:** Controlled Evaluation of 1D-CNN, BiLSTM, and Temporal Attention for Synthetic Earthquake Early Warning and Magnitude Estimation
 - **Problem Domain:** Real-time Earthquake Early Warning (EEW) — classifying seismic signals from non-seismic background noise and estimating source earthquake magnitude from initial P-wave observations (1.0 s, 2.0 s, and 3.0 s post-P arrival windows) using deep neural architectures.
 - **Geological Motivation:** Northeast India and Indo-Burma subduction zone (Zone V, high seismic hazard).
-- **Fundamental Methodological Reality:** The primary CSV (`dataset_2.csv`) contains catalog metadata (8,089 rows), not recorded physical waveform sensor traces. Continuous vertical-component (BHZ-like) seismic waveforms and background noise traces are 100% synthetically generated using a physics-informed mathematical simulation pipeline. The research evaluates architectural hypotheses on a controlled synthetic oracle-aligned benchmark; it does not claim operational deployment or real-world earthquake prediction.
+- **Fundamental Methodological Reality:** The primary CSV (`ncs_dataset.csv`) contains catalog metadata (8,089 rows), not recorded physical waveform sensor traces. Continuous vertical-component (BHZ-like) seismic waveforms and background noise traces are 100% synthetically generated using a physics-informed mathematical simulation pipeline. The research evaluates architectural hypotheses on a controlled synthetic oracle-aligned benchmark; it does not claim operational deployment or real-world earthquake prediction.
 
 ---
 
@@ -20,7 +20,7 @@
 ### 2.1 File and Module Manifest
 
 1. **Raw Metadata Source:**
-   - File: `dataset_2.csv` (8,089 rows, 28 columns; SHA256 verified in audit manifests).
+   - File: `ncs_dataset.csv` (8,089 rows, 28 columns; SHA256 verified in audit manifests).
    - Columns include: `Magnitude`, `Depth`, `Latitude`, `Longitude`, `Origin Time`, station metadata, etc.
    - Note: Lacks empirical continuous waveform time-series records.
 

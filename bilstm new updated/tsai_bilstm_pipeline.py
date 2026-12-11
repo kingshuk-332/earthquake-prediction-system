@@ -67,10 +67,10 @@ def _sha256_file(path: Path) -> str:
 def build_ml_seq20_dataset(
     repo_root: Path,
     seq_len: int = 20,
-    csv_rel_path: str = "dataset_2.csv",
+    csv_rel_path: str = "ncs_dataset.csv",
 ) -> dict[str, Any]:
     """
-    Loads `dataset_2.csv` directly and builds strictly causal `(N, 10, seq_len)` ML-catalog
+    Loads `ncs_dataset.csv` directly and builds strictly causal `(N, 10, seq_len)` ML-catalog
     sequences in `tsai`'s channels-first tensor convention without touching future targets.
     """
     csv_path = repo_root / csv_rel_path

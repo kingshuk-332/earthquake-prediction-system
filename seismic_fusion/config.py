@@ -20,7 +20,7 @@ def resolve_repo_root(start: Path | None = None) -> Path:
     env_root = os.environ.get("EEW_REPO_ROOT")
     if env_root:
         cand = Path(env_root).expanduser().resolve()
-        if (cand / "dataset_2.csv").is_file():
+        if (cand / "ncs_dataset.csv").is_file():
             return cand
 
     cur = (start or Path(__file__).resolve()).resolve()
@@ -28,14 +28,14 @@ def resolve_repo_root(start: Path | None = None) -> Path:
         cur = cur.parent
 
     for parent in [cur, *cur.parents]:
-        if (parent / "dataset_2.csv").is_file():
+        if (parent / "ncs_dataset.csv").is_file():
             return parent
         nested = parent / "earthquake-prediction-system"
-        if (nested / "dataset_2.csv").is_file():
+        if (nested / "ncs_dataset.csv").is_file():
             return nested
 
     raise FileNotFoundError(
-        "Could not locate repository root containing 'dataset_2.csv'. "
+        "Could not locate repository root containing 'ncs_dataset.csv'. "
         "Set EEW_REPO_ROOT or run from within 'earthquake-prediction-system'."
     )
 
@@ -148,7 +148,7 @@ class ValidationConfig:
 
 @dataclass(frozen=True)
 class PipelineConfig:
-    dataset_rel_path: str = "dataset_2.csv"
+    dataset_rel_path: str = "ncs_dataset.csv"
     output_dir_rel_path: str = "seismic_fusion/outputs"
     geophysics: GeophysicalConfig = field(default_factory=GeophysicalConfig)
     model: FusionModelConfig = field(default_factory=FusionModelConfig)
@@ -222,7 +222,7 @@ class PipelineConfig:
             random_seed=int(val_raw["random_seed"]),
         )
         cfg = cls(
-            dataset_rel_path=str(raw.get("dataset_rel_path", "dataset_2.csv")),
+            dataset_rel_path=str(raw.get("dataset_rel_path", "ncs_dataset.csv")),
             output_dir_rel_path=str(raw.get("output_dir_rel_path", "seismic_fusion/outputs")),
             geophysics=geophys,
             model=mod,

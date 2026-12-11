@@ -1,5 +1,5 @@
 {
-  "dataset_rel_path": "dataset_2.csv",
+  "dataset_rel_path": "ncs_dataset.csv",
   "output_dir_rel_path": "seismic_fusion/outputs",
   "geophysics": {
     "earth_radius_km": 6371.0,

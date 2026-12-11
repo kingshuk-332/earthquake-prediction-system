@@ -1,7 +1,7 @@
 """
 Deterministic, Leak-Free Earthquake Catalog Preprocessing & Audit Pipeline
 ===========================================================================
-Reads:  dataset_2.csv (NEVER modified)
+Reads:  ncs_dataset.csv (NEVER modified)
 Writes:
   - preprocessed_cleaned.csv           -- schema-validated, chronologically ordered catalog
   - preprocessed_eda.csv               -- EDA-enriched catalog (spherical geodesy + Mc flags)

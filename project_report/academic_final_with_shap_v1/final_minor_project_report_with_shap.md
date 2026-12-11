@@ -84,7 +84,7 @@ The contribution is a local controlled benchmark of four representations, not a 
 
 ## 3.1 Catalog and synthetic records
 
-The original `dataset_2.csv` is the catalog source identified in the project specification. It is **not a real recorded waveform dataset**. The specified 8,089 earthquake sources underpin physically inspired, catalog-informed simulations comprising 8,089 earthquake and 8,089 noise parent records. These counts follow the supplied project description; this report does not reopen the catalog or reconstruct waveforms.
+The original `ncs_dataset.csv` is the catalog source identified in the project specification. It is **not a real recorded waveform dataset**. The specified 8,089 earthquake sources underpin physically inspired, catalog-informed simulations comprising 8,089 earthquake and 8,089 noise parent records. These counts follow the supplied project description; this report does not reopen the catalog or reconstruct waveforms.
 
 Simulated P/S components and background noise are generated observations, not independent measured sensor records. Exact generator equations, physical units, catalog provider, regional/date filters and magnitude harmonization are not fully established in the permitted final reports and remain provenance details to supply. Physically inspired does not mean a validated physical forward model.
 
